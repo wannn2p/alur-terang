@@ -33,19 +33,21 @@ export function periksa(alur: Alur): Temuan[] {
         pesan: `Pertanyaan “${l.teks}” belum punya cabang Ya dan Tidak yang lengkap.` });
     }
 
-    const tujuan =
-      l.jenis === "mulai" || l.jenis === "langkah" ? [l.lanjut]
-      : l.jenis === "pertanyaan" ? [l.ya, l.tidak]
+    const tujuan: { arah: string; id: string | undefined }[] =
+      l.jenis === "mulai" || l.jenis === "langkah" ? [{ arah: "", id: l.lanjut }]
+      : l.jenis === "pertanyaan"
+        ? [{ arah: "Cabang Ya", id: l.ya }, { arah: "Cabang Tidak", id: l.tidak }]
       : [];
 
-    for (const t of tujuan) {
-      if (t === undefined) continue;
-      if (!semuaId.has(t)) {
+    for (const { arah, id } of tujuan) {
+      if (!id) continue; // kosong sudah dilaporkan E04/E05
+      const subjek = arah ? `${arah} pada “${l.teks}”` : `Langkah “${l.teks}”`;
+      if (!semuaId.has(id)) {
         hasil.push({ kode: "E06", tingkat: "galat", langkahId: l.id,
-          pesan: `Langkah “${l.teks}” mengarah ke langkah yang sudah dihapus.` });
-      } else if (t === l.id) {
+          pesan: `${subjek} mengarah ke langkah yang sudah dihapus.` });
+      } else if (id === l.id) {
         hasil.push({ kode: "E07", tingkat: "galat", langkahId: l.id,
-          pesan: `Langkah “${l.teks}” mengarah ke dirinya sendiri.` });
+          pesan: `${subjek} mengarah ke dirinya sendiri.` });
       }
     }
   }

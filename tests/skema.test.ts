@@ -47,6 +47,8 @@ describe("SkemaAlur: batas panjang", () => {
     ["teks langkah 120 karakter", langkahDenganTeks("a".repeat(120)), true],
     ["teks langkah 121 karakter", langkahDenganTeks("a".repeat(121)), false],
     ["teks langkah kosong", langkahDenganTeks(""), false],
+    ["teks langkah hanya spasi", langkahDenganTeks("    "), false],
+    ["judul hanya spasi", alur({ judul: "   " }), false],
     ["id 50 karakter", langkahDenganId("a".repeat(50)), true],
     ["id 51 karakter", langkahDenganId("a".repeat(51)), false],
     ["id kosong", langkahDenganId(""), false],

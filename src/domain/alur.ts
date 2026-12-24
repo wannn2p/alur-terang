@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const id = z.string().min(1).max(50);
-const teks = z.string().min(1).max(120);
+const teks = z.string().trim().min(1).max(120);
 
 const SkemaMulai = z.strictObject({
   id,
@@ -33,7 +33,7 @@ export const SkemaLangkah = z.discriminatedUnion("jenis", [SkemaMulai, SkemaLang
 export const SkemaAlur = z
   .strictObject({
     versi: z.literal(1),
-    judul: z.string().min(1).max(100),
+    judul: z.string().trim().min(1).max(100),
     deskripsi: z.string().max(300).optional(),
     langkah: z.array(SkemaLangkah).min(1).max(60),
   })

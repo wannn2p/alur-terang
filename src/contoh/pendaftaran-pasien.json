@@ -1,0 +1,12 @@
+{
+  "versi": 1,
+  "judul": "Pendaftaran pasien rawat jalan (contoh fiktif)",
+  "langkah": [
+    { "id": "mulai", "jenis": "mulai", "teks": "Pasien datang", "lanjut": "antre" },
+    { "id": "antre", "jenis": "langkah", "teks": "Ambil nomor antrean", "lanjut": "baru" },
+    { "id": "baru", "jenis": "pertanyaan", "teks": "Pasien baru?", "ya": "formulir", "tidak": "kartu" },
+    { "id": "formulir", "jenis": "langkah", "teks": "Isi formulir pasien baru", "lanjut": "selesai" },
+    { "id": "kartu", "jenis": "langkah", "teks": "Tunjukkan kartu berobat", "lanjut": "selesai" },
+    { "id": "selesai", "jenis": "selesai", "teks": "Pendaftaran selesai" }
+  ]
+}

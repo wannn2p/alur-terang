@@ -1,0 +1,15 @@
+{
+  "versi": 1,
+  "judul": "Penerimaan siswa baru (contoh fiktif)",
+  "langkah": [
+    { "id": "mulai", "jenis": "mulai", "teks": "Calon siswa datang ke sekolah", "lanjut": "formulir" },
+    { "id": "formulir", "jenis": "langkah", "teks": "Isi formulir pendaftaran", "lanjut": "berkas" },
+    { "id": "berkas", "jenis": "pertanyaan", "teks": "Berkas sudah lengkap?", "ya": "tes", "tidak": "lengkapi" },
+    { "id": "lengkapi", "jenis": "langkah", "teks": "Lengkapi berkas yang kurang", "lanjut": "berkas" },
+    { "id": "tes", "jenis": "langkah", "teks": "Ikuti tes seleksi", "lanjut": "lulus" },
+    { "id": "lulus", "jenis": "pertanyaan", "teks": "Lulus seleksi?", "ya": "daftarulang", "tidak": "tolak" },
+    { "id": "daftarulang", "jenis": "langkah", "teks": "Lakukan daftar ulang", "lanjut": "diterima" },
+    { "id": "diterima", "jenis": "selesai", "teks": "Calon siswa resmi diterima" },
+    { "id": "tolak", "jenis": "selesai", "teks": "Seleksi tidak berhasil" }
+  ]
+}

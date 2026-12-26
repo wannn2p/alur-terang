@@ -1,0 +1,28 @@
+import type { Alasan, Arah, Jenis } from "../domain/sunting.ts";
+
+export const teksFormulir = {
+  jenis: "Jenis langkah",
+  teks: "Teks langkah",
+  belumDipilih: "Belum dipilih",
+  dihapus: "(langkah sudah dihapus)",
+  simpan: "Simpan",
+  batal: "Batal",
+  namaJenis: {
+    mulai: "Mulai",
+    langkah: "Langkah",
+    pertanyaan: "Pertanyaan ya/tidak",
+    selesai: "Selesai",
+  } satisfies Record<Jenis, string>,
+  namaArah: {
+    lanjut: "Langkah berikutnya",
+    ya: "Jika ya",
+    tidak: "Jika tidak",
+  } satisfies Record<Arah, string>,
+  galat: {
+    "teks-tidak-valid": "Teks wajib diisi, maksimal 120 karakter.",
+    "terlalu-banyak": "Alur sudah berisi 60 langkah.",
+    "tujuan-tidak-ada": "Tujuan yang dipilih sudah tidak ada.",
+    "arah-tidak-berlaku": "Tujuan tidak cocok dengan jenis langkah.",
+    "tidak-ada": "Langkah ini sudah tidak ada.",
+  } satisfies Record<Alasan, string>,
+};

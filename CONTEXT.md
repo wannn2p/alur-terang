@@ -10,20 +10,34 @@ bukan produk. Stack: React, TypeScript (strict), Vite, Tailwind,
 
 ## Pembagian peran (WAJIB DIPATUHI)
 
-Pemilik menulis SENDIRI, agent TIDAK boleh menulis atau menyarankan
-solusi penuh untuk:
+Sejak 26 Des 2026 pembagian kerja berubah karena waktu pemilik terbatas.
+
+Logika inti ditulis di chat Claude, bukan oleh agent:
 
 - tipe dan skema Zod di src/domain/
 - fungsi periksa() dan nomorkan()
+- fungsi murni pengubah alur di src/domain/ (tambah, ubah, hapus langkah)
 - alur data dari formulir ke state ke diagram
 
-Untuk bagian itu, agent hanya boleh menjelaskan konsep, memberi
-petunjuk, dan me-review kode yang sudah ditulis pemilik.
+Agent TIDAK membuat atau mengubah logika itu atas inisiatif sendiri. Agent hanya
+boleh menempel kode yang diberikan pemilik dari chat Claude, persis apa adanya,
+lalu menjalankan tes dan menampilkan keluarannya.
 
-Agent boleh mengerjakan: setup, konfigurasi, boilerplate komponen,
-perbaikan lint, menjalankan tes dan axe, draft README.
+Agent boleh mengerjakan: setup, konfigurasi, boilerplate komponen, perbaikan
+lint, menjalankan tes dan axe, draft README.
 
-Agent tidak bisa menggantikan uji manual dengan NVDA atau Narrator.
+Aturan kerja agent:
+
+- Hanya ubah file yang disebut dalam perintah. Jika perlu mengubah file lain,
+  berhenti dan tanyakan dulu.
+- Jangan "memperbaiki", memformat ulang, atau menyederhanakan kode yang
+  diminta ditempel.
+- Selalu tampilkan keluaran asli perintah (tes, git diff --stat). Jangan diringkas.
+- Jangan commit, kecuali diminta.
+
+Setelah agent mengubah sesuatu, pemilik membaca diff dan menjelaskan hasilnya
+dengan kata sendiri. Agent tidak bisa menggantikan uji manual dengan NVDA atau
+Narrator.
 
 ## Aturan teknis
 

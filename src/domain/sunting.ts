@@ -8,19 +8,20 @@ export type Hasil = { ok: true; alur: Alur } | { ok: false; alasan: Alasan };
 const BATAS_LANGKAH = 60; // sama dengan batas di SkemaAlur
 
 // Arah tujuan yang boleh dimiliki sebuah langkah, menurut jenisnya.
-function arahBerlaku(l: Langkah): Arah[] {
+export function arahBerlaku(l: Langkah): Arah[] {
   return l.jenis === "pertanyaan" ? ["ya", "tidak"] : l.jenis === "selesai" ? [] : ["lanjut"];
 }
 
-function tujuanDi(l: Langkah, arah: Arah): string | undefined {
+export function tujuanDi(l: Langkah, arah: Arah): string | undefined {
   if (arah === "lanjut") return "lanjut" in l ? l.lanjut : undefined;
   if (arah === "ya") return "ya" in l ? l.ya : undefined;
   return "tidak" in l ? l.tidak : undefined;
 }
 
 // Id baru yang pasti belum dipakai: l1, l2, ... (dibuat otomatis, tidak ditampilkan ke pengguna).
+// Id yang masih dirujuk juga dianggap terpakai, supaya tujuan putus tidak tersambung diam-diam ke langkah baru.
 export function idBaru(alur: Alur): string {
-  const dipakai = new Set(alur.langkah.map((l) => l.id));
+  const dipakai = new Set(alur.langkah.flatMap((l) => [l.id, ...arahBerlaku(l).map((a) => tujuanDi(l, a))]));
   let n = alur.langkah.length + 1;
   while (dipakai.has(`l${n}`)) n++;
   return `l${n}`;

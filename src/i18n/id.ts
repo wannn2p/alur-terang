@@ -57,3 +57,9 @@ export const teksDiagram = {
   deskripsiSimpul: "Simpul alur layanan.",
   deskripsiGaris: "Penghubung antar simpul.",
 };
+
+export const teksSimpan = {
+  rusak: "Data tersimpan tidak bisa dibaca, jadi alur dimulai dari kosong.",
+  "gagal-baca": "Penyimpanan browser tidak bisa diakses. Perubahan mungkin tidak tersimpan.",
+  "gagal-simpan": "Perubahan terakhir gagal disimpan. Data bisa hilang saat halaman dimuat ulang.",
+};

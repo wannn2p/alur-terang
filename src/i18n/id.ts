@@ -26,3 +26,17 @@ export const teksFormulir = {
     "tidak-ada": "Langkah ini sudah tidak ada.",
   } satisfies Record<Alasan, string>,
 };
+
+export const teksEditor = {
+  judulAplikasi: "AlurTerang",
+  daftar: "Daftar langkah",
+  kosong: "Belum ada langkah. Tambah langkah pertama.",
+  tambah: "Tambah langkah",
+  tambahJudul: "Tambah langkah",
+  ubah: "Ubah",
+  ubahJudul: (nomor: number) => `Ubah langkah ${nomor}`,
+  labelUbah: (nomor: number, teks: string) => `Ubah langkah ${nomor}: ${teks}`,
+  belumTerhubung: "Belum terhubung dari Mulai",
+  ditambahkan: "Langkah ditambahkan",
+  diperbarui: "Langkah diperbarui",
+};

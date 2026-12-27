@@ -2,17 +2,25 @@ import { useState } from "react";
 import type { Alur } from "./domain/alur.ts";
 import { DiagramAlur } from "./features/diagram/DiagramAlur.tsx";
 import { EditorAlur } from "./features/editor/EditorAlur.tsx";
-import { muat, simpan } from "./features/simpan/simpanan.ts";
+import { KepalaAlur } from "./features/editor/KepalaAlur.tsx";
+import { ALUR_KOSONG, muat, simpan } from "./features/simpan/simpanan.ts";
 import { teksEditor, teksSimpan } from "./i18n/id.ts";
 
 function App() {
   const [awal] = useState(() => muat());
   const [alur, setAlur] = useState(awal.alur);
   const [galat, setGalat] = useState(awal.galat);
+  const [urutanAlur, setUrutanAlur] = useState(0);
 
   function ubah(baru: Alur) {
     setAlur(baru);
     setGalat(simpan(baru) ? null : "gagal-simpan");
+  }
+
+  function mulaiBaru() {
+    ubah(ALUR_KOSONG);
+    setUrutanAlur((n) => n + 1);
+    return ALUR_KOSONG.judul;
   }
 
   return (
@@ -23,7 +31,8 @@ function App() {
           {teksSimpan[galat]}
         </p>
       )}
-      <EditorAlur alur={alur} onUbah={ubah} />
+      <KepalaAlur alur={alur} onUbah={ubah} onMulaiBaru={mulaiBaru} />
+      <EditorAlur key={urutanAlur} alur={alur} onUbah={ubah} />
       <DiagramAlur alur={alur} />
     </main>
   );

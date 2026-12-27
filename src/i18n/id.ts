@@ -63,3 +63,14 @@ export const teksSimpan = {
   "gagal-baca": "Penyimpanan browser tidak bisa diakses. Perubahan mungkin tidak tersimpan.",
   "gagal-simpan": "Perubahan terakhir gagal disimpan. Data bisa hilang saat halaman dimuat ulang.",
 };
+
+export const teksKepala = {
+  judul: "Judul alur",
+  judulKosong: "Judul wajib diisi. Judul sebelumnya tetap tersimpan.",
+  mulaiBaru: "Mulai baru",
+  konfirmasi: "Mulai alur baru?",
+  peringatan: "Semua langkah dan judul akan dihapus. Tindakan ini tidak bisa dibatalkan.",
+  yaMulai: "Ya, mulai baru",
+  batal: "Batal",
+  dimulai: "Alur baru dimulai",
+};

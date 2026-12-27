@@ -48,3 +48,12 @@ export const teksEditor = {
   yaHapus: "Ya, hapus",
   dihapus: "Langkah dihapus",
 };
+
+export const teksDiagram = {
+  simpul: (nomor: number, jenis: string, teks: string) => `Langkah ${nomor}, ${jenis.toLowerCase()}: ${teks}`,
+  garis: (dari: number, ke: number, label?: string) => `Dari langkah ${dari} ke langkah ${ke}${label ? `, jika ${label.toLowerCase()}` : ""}`,
+  ya: "Ya",
+  tidak: "Tidak",
+  deskripsiSimpul: "Simpul alur layanan.",
+  deskripsiGaris: "Penghubung antar simpul.",
+};

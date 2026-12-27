@@ -1,10 +1,17 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
+import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
+import type { Alur } from "../src/domain/alur.ts";
 import { EditorAlur } from "../src/features/editor/EditorAlur.tsx";
 
 afterEach(cleanup);
+
+function Uji() {
+  const [alur, setAlur] = useState<Alur>({ versi: 1, judul: "Uji", langkah: [] });
+  return <EditorAlur alur={alur} onUbah={setAlur} />;
+}
 
 async function tambah(user: UserEvent, teks: string) {
   await user.click(screen.getByRole("button", { name: "Tambah langkah" }));
@@ -15,7 +22,7 @@ async function tambah(user: UserEvent, teks: string) {
 describe("EditorAlur", () => {
   it("menambah langkah, memindahkan fokus, dan mengumumkan", async () => {
     const user = userEvent.setup();
-    render(<EditorAlur />);
+    render(<Uji />);
     await tambah(user, "Datang");
     expect(document.activeElement?.textContent).toContain("1. Mulai: Datang");
     expect(screen.getByText("Langkah ditambahkan")).toBeDefined();
@@ -23,7 +30,7 @@ describe("EditorAlur", () => {
 
   it("mengubah langkah dan menautkannya", async () => {
     const user = userEvent.setup();
-    render(<EditorAlur />);
+    render(<Uji />);
     await tambah(user, "Datang");
     await tambah(user, "Antre");
     expect(screen.getByText("Belum terhubung dari Mulai")).toBeDefined();
@@ -36,14 +43,14 @@ describe("EditorAlur", () => {
 
   it("batal mengembalikan fokus ke tombol pemicu", async () => {
     const user = userEvent.setup();
-    render(<EditorAlur />);
+    render(<Uji />);
     await user.click(screen.getByRole("button", { name: "Tambah langkah" }));
     await user.click(screen.getByRole("button", { name: "Batal" }));
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Tambah langkah" }));
   });
 
   async function duaTertaut(user: UserEvent) {
-    render(<EditorAlur />);
+    render(<Uji />);
     await tambah(user, "Datang");
     await tambah(user, "Antre");
     await user.click(screen.getByRole("button", { name: "Ubah langkah 1: Datang" }));

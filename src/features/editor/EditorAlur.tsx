@@ -6,11 +6,11 @@ import { teksEditor as t, teksFormulir } from "../../i18n/id.ts";
 import { DRAF_KOSONG, drafDari, simpanDraf, type Draf } from "./draf.ts";
 import { FormulirLangkah } from "./FormulirLangkah.tsx";
 
-const ALUR_KOSONG: Alur = { versi: 1, judul: "Alur baru", langkah: [] };
 const TOMBOL = "min-h-11 rounded border px-4";
 
-export function EditorAlur() {
-  const [alur, setAlur] = useState(ALUR_KOSONG);
+type Props = { alur: Alur; onUbah: (alur: Alur) => void };
+
+export function EditorAlur({ alur, onUbah }: Props) {
   const [sunting, setSunting] = useState<{ id: string | null } | null>(null);
   const [akanDihapus, setAkanDihapus] = useState<string | null>(null);
   const [pengumuman, setPengumuman] = useState("");
@@ -59,7 +59,7 @@ export function EditorAlur() {
     const posisi = daftar.findIndex((b) => b.langkah.id === id);
     const tetangga = daftar[posisi + 1] ?? daftar[posisi - 1];
     tujuanFokus.current = tetangga ? `baris:${tetangga.langkah.id}` : "tambah";
-    setAlur(hasil.alur);
+    onUbah(hasil.alur);
     setAkanDihapus(null);
     setPengumuman(t.dihapus);
   }
@@ -73,7 +73,7 @@ export function EditorAlur() {
     const idLama = sunting?.id ?? null;
     const hasil = simpanDraf(alur, idLama, draf);
     if (!hasil.ok) return hasil.alasan;
-    setAlur(hasil.alur);
+    onUbah(hasil.alur);
     setSunting(null);
     setPengumuman(idLama === null ? t.ditambahkan : t.diperbarui);
     tujuanFokus.current = `baris:${hasil.id}`;

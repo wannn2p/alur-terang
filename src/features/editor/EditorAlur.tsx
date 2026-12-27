@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Alur } from "../../domain/alur.ts";
 import { nomorkan } from "../../domain/nomorkan.ts";
+import { hapusLangkah, perujuk } from "../../domain/sunting.ts";
 import { teksEditor as t, teksFormulir } from "../../i18n/id.ts";
 import { DRAF_KOSONG, drafDari, simpanDraf, type Draf } from "./draf.ts";
 import { FormulirLangkah } from "./FormulirLangkah.tsx";
@@ -11,6 +12,7 @@ const TOMBOL = "min-h-11 rounded border px-4";
 export function EditorAlur() {
   const [alur, setAlur] = useState(ALUR_KOSONG);
   const [sunting, setSunting] = useState<{ id: string | null } | null>(null);
+  const [akanDihapus, setAkanDihapus] = useState<string | null>(null);
   const [pengumuman, setPengumuman] = useState("");
   const wadah = useRef<HTMLDivElement>(null);
   const wadahFormulir = useRef<HTMLDivElement>(null);
@@ -36,7 +38,35 @@ export function EditorAlur() {
 
   function buka(id: string | null) {
     setPengumuman("");
+    setAkanDihapus(null);
     setSunting({ id });
+  }
+
+  function mintaHapus(id: string) {
+    setPengumuman("");
+    setSunting(null);
+    setAkanDihapus(id);
+  }
+
+  function batalHapus(id: string) {
+    tujuanFokus.current = `hapus:${id}`;
+    setAkanDihapus(null);
+  }
+
+  function hapus(id: string) {
+    const hasil = hapusLangkah(alur, id);
+    if (!hasil.ok) return;
+    const posisi = daftar.findIndex((b) => b.langkah.id === id);
+    const tetangga = daftar[posisi + 1] ?? daftar[posisi - 1];
+    tujuanFokus.current = tetangga ? `baris:${tetangga.langkah.id}` : "tambah";
+    setAlur(hasil.alur);
+    setAkanDihapus(null);
+    setPengumuman(t.dihapus);
+  }
+
+  function pesanRujukan(id: string) {
+    const rujukan = perujuk(alur, id).map(({ langkahId, arah }) => t.rujukan(daftar.find((b) => b.langkah.id === langkahId)!.nomor, teksFormulir.namaArah[arah]));
+    return rujukan.length === 0 ? t.takDirujuk : t.dirujuk(rujukan.join(", "));
   }
 
   function simpan(draf: Draf) {
@@ -64,14 +94,45 @@ export function EditorAlur() {
       ) : (
         <ul className="space-y-2">
           {daftar.map(({ nomor, langkah, terhubung }) => (
-            <li key={langkah.id} data-fokus={`baris:${langkah.id}`} tabIndex={-1} className="flex items-center justify-between gap-2">
-              <span className="min-w-0 break-words">
-                {nomor}. {teksFormulir.namaJenis[langkah.jenis]}: {langkah.teks}
-                {!terhubung && <span className="block text-sm">{t.belumTerhubung}</span>}
-              </span>
-              <button type="button" data-fokus={`ubah:${langkah.id}`} aria-label={t.labelUbah(nomor, langkah.teks)} className={TOMBOL} onClick={() => buka(langkah.id)}>
-                {t.ubah}
-              </button>
+            <li key={langkah.id} data-fokus={`baris:${langkah.id}`} tabIndex={-1}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="min-w-0 wrap-break-word">
+                  {nomor}. {teksFormulir.namaJenis[langkah.jenis]}: {langkah.teks}
+                  {!terhubung && <span className="block text-sm">{t.belumTerhubung}</span>}
+                </span>
+                <span className="flex gap-2">
+                  <button type="button" data-fokus={`ubah:${langkah.id}`} aria-label={t.labelUbah(nomor, langkah.teks)} className={TOMBOL} onClick={() => buka(langkah.id)}>
+                    {t.ubah}
+                  </button>
+                  <button type="button" data-fokus={`hapus:${langkah.id}`} aria-label={t.labelHapus(nomor, langkah.teks)} className={TOMBOL} onClick={() => mintaHapus(langkah.id)}>
+                    {t.hapus}
+                  </button>
+                </span>
+              </div>
+              {akanDihapus === langkah.id && (
+                <div
+                  role="group"
+                  aria-labelledby="hapus-judul"
+                  aria-describedby="hapus-pesan"
+                  className="mt-2 space-y-2 rounded border p-3"
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") batalHapus(langkah.id);
+                  }}
+                >
+                  <p id="hapus-judul" className="font-semibold">
+                    {t.hapusJudul(nomor, langkah.teks)}
+                  </p>
+                  <p id="hapus-pesan">{pesanRujukan(langkah.id)}</p>
+                  <div className="flex gap-2">
+                    <button type="button" autoFocus className={TOMBOL} onClick={() => batalHapus(langkah.id)}>
+                      {teksFormulir.batal}
+                    </button>
+                    <button type="button" className={TOMBOL} onClick={() => hapus(langkah.id)}>
+                      {t.yaHapus}
+                    </button>
+                  </div>
+                </div>
+              )}
             </li>
           ))}
         </ul>

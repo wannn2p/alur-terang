@@ -39,4 +39,12 @@ export const teksEditor = {
   belumTerhubung: "Belum terhubung dari Mulai",
   ditambahkan: "Langkah ditambahkan",
   diperbarui: "Langkah diperbarui",
+  hapus: "Hapus",
+  labelHapus: (nomor: number, teks: string) => `Hapus langkah ${nomor}: ${teks}`,
+  hapusJudul: (nomor: number, teks: string) => `Hapus langkah ${nomor}: ${teks}?`,
+  takDirujuk: "Tidak ada langkah lain yang menuju ke sini.",
+  dirujuk: (daftar: string) => `Masih dituju oleh: ${daftar}. Tujuan tersebut akan menjadi putus.`,
+  rujukan: (nomor: number, arah: string) => `langkah ${nomor} (${arah})`,
+  yaHapus: "Ya, hapus",
+  dihapus: "Langkah dihapus",
 };

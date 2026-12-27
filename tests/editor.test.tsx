@@ -41,4 +41,35 @@ describe("EditorAlur", () => {
     await user.click(screen.getByRole("button", { name: "Batal" }));
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Tambah langkah" }));
   });
+
+  async function duaTertaut(user: UserEvent) {
+    render(<EditorAlur />);
+    await tambah(user, "Datang");
+    await tambah(user, "Antre");
+    await user.click(screen.getByRole("button", { name: "Ubah langkah 1: Datang" }));
+    await user.selectOptions(screen.getByLabelText("Langkah berikutnya"), "2. Antre");
+    await user.click(screen.getByRole("button", { name: "Simpan" }));
+  }
+
+  it("menyebut perujuk, lalu menghapus setelah dikonfirmasi", async () => {
+    const user = userEvent.setup();
+    await duaTertaut(user);
+    await user.click(screen.getByRole("button", { name: "Hapus langkah 2: Antre" }));
+    expect(screen.getByText(/langkah 1 \(Langkah berikutnya\)/)).toBeDefined();
+    await user.click(screen.getByRole("button", { name: "Ya, hapus" }));
+    expect(screen.queryByRole("button", { name: "Hapus langkah 2: Antre" })).toBeNull();
+    expect(screen.getByText("Langkah dihapus")).toBeDefined();
+    expect(document.activeElement?.textContent).toContain("1. Mulai: Datang");
+  });
+
+  it("Escape membatalkan dan mengembalikan fokus", async () => {
+    const user = userEvent.setup();
+    await duaTertaut(user);
+    const tombol = screen.getByRole("button", { name: "Hapus langkah 2: Antre" });
+    await user.click(tombol);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Batal" }));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("button", { name: "Ya, hapus" })).toBeNull();
+    expect(document.activeElement).toBe(tombol);
+  });
 });

@@ -24,7 +24,13 @@ boleh menempel kode yang diberikan pemilik dari chat Claude, persis apa adanya,
 lalu menjalankan tes dan menampilkan keluarannya.
 
 Agent boleh mengerjakan: setup, konfigurasi, boilerplate komponen, perbaikan
-lint, menjalankan tes dan axe, draft README.
+lint tanpa mengubah perilaku, menjalankan tes, build, dan axe, draft README.
+
+Tanya dulu sebelum:
+
+- menambah, menghapus, atau memperbarui dependensi (sebut alasan dan lisensinya)
+- mengubah berkas di .github/ atau CONTEXT.md
+- mengubah tes yang sudah ada
 
 Aturan kerja agent:
 
@@ -32,6 +38,7 @@ Aturan kerja agent:
   berhenti dan tanyakan dulu.
 - Jangan "memperbaiki", memformat ulang, atau menyederhanakan kode yang
   diminta ditempel.
+- Jangan menghapus, melewati (skip), atau melemahkan tes agar lulus.
 - Selalu tampilkan keluaran asli perintah (tes, git diff --stat). Jangan diringkas.
 - Jangan commit, kecuali diminta.
 
@@ -39,16 +46,21 @@ Setelah agent mengubah sesuatu, pemilik membaca diff dan menjelaskan hasilnya
 dengan kata sendiri. Agent tidak bisa menggantikan uji manual dengan NVDA atau
 Narrator.
 
+## Git dan CI
+
+- Jangan commit atau push langsung ke main. Satu branch untuk satu topik,
+  berawalan feat/, fix/, atau docs/.
+- Perubahan masuk ke main lewat Pull Request, dan check "verify"
+  (.github/workflows/ci.yml: tes dan build) harus lulus.
+
 ## Aturan teknis
 
 - Logika inti berupa fungsi murni di src/domain/, tanpa import React.
 - Semua teks pengguna diperlakukan sebagai teks biasa, tidak pernah HTML.
 - Semua string antarmuka di src/i18n/id.ts (Bahasa Indonesia).
-- Jangan tambah dependensi tanpa menyebut alasan dan lisensinya.
 - Jangan ubah semantik HTML atau ARIA bawaan React Flow tanpa alasan.
 - Tidak ada kunci rahasia, data nyata, atau konten kampus/instansi.
 - Contoh data fiktif dan berlabel "contoh fiktif".
-- Jangan commit atau push langsung ke main. Selalu buat branch dengan awalan feat/, fix/,atau docs/, dan satu branch untuk satu topik.
 
 ## Aksesibilitas
 

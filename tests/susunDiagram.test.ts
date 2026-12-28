@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Alur } from "../src/domain/alur.ts";
-import { susunDiagram } from "../src/features/diagram/susunDiagram.ts";
+import { LEBAR_SIMPUL, susunDiagram, TINGGI_SIMPUL } from "../src/features/diagram/susunDiagram.ts";
 
 const alur = (langkah: Alur["langkah"]): Alur => ({ versi: 1, judul: "Uji", langkah });
 
@@ -47,5 +47,32 @@ describe("susunDiagram", () => {
     );
     expect(nodes).toHaveLength(2);
     expect(edges).toEqual([]);
+  });
+
+  it("membedakan bentuk tiap jenis dan menuliskan jenisnya", () => {
+    const { nodes } = susunDiagram(bercabang);
+    const [mulai, tanya, selesai] = nodes;
+    expect(new Set([mulai, tanya, selesai].map((n) => `${n.style?.borderRadius}|${n.style?.border}`)).size).toBe(3);
+    expect(tanya.data.label).toBe("2. Pertanyaan\nPasien baru?");
+  });
+
+  it("menata 30 langkah bercabang tanpa tumpang tindih", () => {
+    const langkah: Alur["langkah"] = [{ id: "l1", jenis: "mulai", teks: "Datang", lanjut: "l2" }];
+    for (let i = 2; i < 29; i += 3) {
+      langkah.push(
+        { id: `l${i}`, jenis: "pertanyaan", teks: "Lanjut?", ya: `l${i + 1}`, tidak: `l${i + 2}` },
+        { id: `l${i + 1}`, jenis: "langkah", teks: "Jalur ya", lanjut: `l${i + 3}` },
+        { id: `l${i + 2}`, jenis: "langkah", teks: "Jalur tidak", lanjut: `l${i + 3}` },
+      );
+    }
+    langkah.push({ id: "l29", jenis: "selesai", teks: "Beres" });
+    langkah.push({ id: "l30", jenis: "langkah", teks: "Terpisah" });
+
+    const { nodes } = susunDiagram(alur(langkah));
+    expect(nodes).toHaveLength(30);
+    const bertumpuk = nodes.filter((a, i) =>
+      nodes.slice(i + 1).some((b) => Math.abs(a.position.x - b.position.x) < LEBAR_SIMPUL && Math.abs(a.position.y - b.position.y) < TINGGI_SIMPUL),
+    );
+    expect(bertumpuk).toEqual([]);
   });
 });

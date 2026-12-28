@@ -1,4 +1,4 @@
-import { ReactFlow, type AriaLabelConfig } from "@xyflow/react";
+import { Controls, ReactFlow, type AriaLabelConfig } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { Alur } from "../../domain/alur.ts";
 import { teksDiagram as t } from "../../i18n/id.ts";
@@ -8,6 +8,10 @@ const ariaLabelConfig: Partial<AriaLabelConfig> = {
   "node.a11yDescription.default": t.deskripsiSimpul,
   "node.a11yDescription.keyboardDisabled": t.deskripsiSimpul,
   "edge.a11yDescription.default": t.deskripsiGaris,
+  "controls.ariaLabel": t.kendali,
+  "controls.zoomIn.ariaLabel": t.perbesar,
+  "controls.zoomOut.ariaLabel": t.perkecil,
+  "controls.fitView.ariaLabel": t.paskan,
 };
 
 export function DiagramAlur({ alur }: { alur: Alur }) {
@@ -25,8 +29,11 @@ export function DiagramAlur({ alur }: { alur: Alur }) {
         zoomOnScroll={false}
         preventScrolling={false}
         ariaLabelConfig={ariaLabelConfig}
+        minZoom={0.02}
         fitView
-      />
+      >
+        <Controls showInteractive={false} />
+      </ReactFlow>
     </div>
   );
 }

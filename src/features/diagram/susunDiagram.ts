@@ -1,12 +1,24 @@
 import dagre from "@dagrejs/dagre";
 import type { Edge, Node } from "@xyflow/react";
+import type { CSSProperties } from "react";
 import type { Alur } from "../../domain/alur.ts";
 import { nomorkan } from "../../domain/nomorkan.ts";
-import { arahBerlaku, tujuanDi } from "../../domain/sunting.ts";
+import { arahBerlaku, tujuanDi, type Jenis } from "../../domain/sunting.ts";
 import { teksDiagram as t, teksFormulir } from "../../i18n/id.ts";
 
 export const LEBAR_SIMPUL = 240;
 export const TINGGI_SIMPUL = 110;
+
+const SEGI_ENAM = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" preserveAspectRatio="none"><polygon points="24,1 216,1 239,55 216,109 24,109 1,55" fill="white" stroke="#1a192b" vector-effect="non-scaling-stroke"/></svg>',
+)}")`;
+
+const BENTUK: Record<Jenis, CSSProperties> = {
+  mulai: { borderRadius: 9999, border: "1px solid #1a192b" },
+  langkah: { borderRadius: 4, border: "1px solid #1a192b" },
+  pertanyaan: { border: "none", background: `${SEGI_ENAM} center / 100% 100% no-repeat` },
+  selesai: { borderRadius: 9999, border: "6px double #1a192b" },
+};
 
 export function susunDiagram(alur: Alur): { nodes: Node[]; edges: Edge[] } {
   const daftar = nomorkan(alur);
@@ -47,8 +59,19 @@ export function susunDiagram(alur: Alur): { nodes: Node[]; edges: Edge[] } {
       id: langkah.id,
       type: langkah.jenis === "selesai" ? "output" : "default",
       position: { x: x - LEBAR_SIMPUL / 2, y: y - TINGGI_SIMPUL / 2 },
-      style: { width: LEBAR_SIMPUL, height: TINGGI_SIMPUL, overflowWrap: "anywhere" },
-      data: { label: `${nomor}. ${langkah.teks}` },
+      style: {
+        ...BENTUK[langkah.jenis],
+        width: LEBAR_SIMPUL,
+        height: TINGGI_SIMPUL,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "4px 24px",
+        overflow: "hidden",
+        overflowWrap: "anywhere",
+        whiteSpace: "pre-line",
+      },
+      data: { label: `${nomor}. ${t.jenisSingkat[langkah.jenis]}\n${langkah.teks}` },
       ariaLabel: t.simpul(nomor, teksFormulir.namaJenis[langkah.jenis], langkah.teks),
     };
   });

@@ -56,6 +56,11 @@ export const teksDiagram = {
   tidak: "Tidak",
   deskripsiSimpul: "Simpul alur layanan.",
   deskripsiGaris: "Penghubung antar simpul.",
+  kendali: "Kendali diagram",
+  perbesar: "Perbesar",
+  perkecil: "Perkecil",
+  paskan: "Paskan ke layar",
+  jenisSingkat: { mulai: "Mulai", langkah: "Langkah", pertanyaan: "Pertanyaan", selesai: "Selesai" },
 };
 
 export const teksSimpan = {

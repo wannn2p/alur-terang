@@ -1,7 +1,7 @@
 import dagre from "@dagrejs/dagre";
 import type { Edge, Node } from "@xyflow/react";
 import type { CSSProperties } from "react";
-import type { Alur } from "../../domain/alur.ts";
+import type { Alur, Langkah } from "../../domain/alur.ts";
 import { nomorkan } from "../../domain/nomorkan.ts";
 import { arahBerlaku, tujuanDi, type Jenis } from "../../domain/sunting.ts";
 import { teksDiagram as t, teksFormulir } from "../../i18n/id.ts";
@@ -19,6 +19,17 @@ const BENTUK: Record<Jenis, CSSProperties> = {
   pertanyaan: { border: "none", background: `${SEGI_ENAM} center / 100% 100% no-repeat` },
   selesai: { borderRadius: 9999, border: "6px double #1a192b" },
 };
+
+function tujuanSimpul(langkah: Langkah, nomorDari: Map<string, number>): string {
+  if (langkah.jenis === "selesai") return t.akhirAlur;
+  if (langkah.jenis === "pertanyaan") {
+    const ya = langkah.ya === undefined ? undefined : nomorDari.get(langkah.ya);
+    const tidak = langkah.tidak === undefined ? undefined : nomorDari.get(langkah.tidak);
+    return t.cabangPertanyaan(t.tujuanCabang(ya), t.tujuanCabang(tidak));
+  }
+  const lanjut = langkah.lanjut === undefined ? undefined : nomorDari.get(langkah.lanjut);
+  return lanjut === undefined ? t.belumLanjut : t.lanjutKe(lanjut);
+}
 
 export function susunDiagram(alur: Alur): { nodes: Node[]; edges: Edge[] } {
   const daftar = nomorkan(alur);
@@ -72,7 +83,7 @@ export function susunDiagram(alur: Alur): { nodes: Node[]; edges: Edge[] } {
         whiteSpace: "pre-line",
       },
       data: { label: `${nomor}. ${t.jenisSingkat[langkah.jenis]}\n${langkah.teks}` },
-      ariaLabel: t.simpul(nomor, teksFormulir.namaJenis[langkah.jenis], langkah.teks),
+      ariaLabel: t.simpul(nomor, teksFormulir.namaJenis[langkah.jenis], langkah.teks, tujuanSimpul(langkah, nomorDari)),
     };
   });
 

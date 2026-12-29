@@ -1,3 +1,4 @@
+import type { Temuan } from "../domain/periksa.ts";
 import type { Alasan, Arah, Jenis } from "../domain/sunting.ts";
 
 export const teksFormulir = {
@@ -83,4 +84,16 @@ export const teksKepala = {
 export const teksVersi = {
   judul: "Versi teks",
   kosong: "Belum ada langkah untuk ditampilkan.",
+};
+
+export const teksPemeriksa = {
+  judul: "Pemeriksaan alur",
+  kosong: "Tidak ada masalah ditemukan.",
+  ringkasan: (jumlah: number) => `${jumlah} temuan ditemukan.`,
+  langkah: (nomor: number) => `Langkah ${nomor}`,
+  tingkat: {
+    galat: "Galat",
+    peringatan: "Peringatan",
+    info: "Info",
+  } satisfies Record<Temuan["tingkat"], string>,
 };

@@ -4,6 +4,7 @@ import { DiagramAlur } from "./features/diagram/DiagramAlur.tsx";
 import { EditorAlur } from "./features/editor/EditorAlur.tsx";
 import { KepalaAlur } from "./features/editor/KepalaAlur.tsx";
 import { ALUR_KOSONG, muat, simpan } from "./features/simpan/simpanan.ts";
+import { VersiTeks } from "./features/teks/VersiTeks.tsx";
 import { teksEditor, teksSimpan } from "./i18n/id.ts";
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
       <KepalaAlur alur={alur} onUbah={ubah} onMulaiBaru={mulaiBaru} />
       <EditorAlur key={urutanAlur} alur={alur} onUbah={ubah} />
       <DiagramAlur alur={alur} />
+      <VersiTeks alur={alur} />
     </main>
   );
 }

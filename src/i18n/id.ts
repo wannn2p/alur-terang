@@ -79,3 +79,8 @@ export const teksKepala = {
   batal: "Batal",
   dimulai: "Alur baru dimulai",
 };
+
+export const teksVersi = {
+  judul: "Versi teks",
+  kosong: "Belum ada langkah untuk ditampilkan.",
+};

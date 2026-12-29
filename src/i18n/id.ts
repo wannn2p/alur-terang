@@ -30,6 +30,7 @@ export const teksFormulir = {
 
 export const teksEditor = {
   judulAplikasi: "AlurTerang",
+  lompatDiagram: "Lompat ke diagram",
   daftar: "Daftar langkah",
   kosong: "Belum ada langkah. Tambah langkah pertama.",
   tambah: "Tambah langkah",

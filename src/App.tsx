@@ -27,6 +27,12 @@ function App() {
 
   return (
     <main>
+      <a
+        href="#diagram-alur"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:border focus:bg-white focus:px-4 focus:py-2"
+      >
+        {teksEditor.lompatDiagram}
+      </a>
       <h1 className="p-4 text-2xl font-bold">{teksEditor.judulAplikasi}</h1>
       {galat && (
         <p role="alert" className="mx-4 rounded border p-3">
@@ -36,7 +42,9 @@ function App() {
       <KepalaAlur alur={alur} onUbah={ubah} onMulaiBaru={mulaiBaru} />
       <EditorAlur key={urutanAlur} alur={alur} onUbah={ubah} />
       <PanelPemeriksa alur={alur} />
-      <DiagramAlur alur={alur} />
+      <div id="diagram-alur" tabIndex={-1}>
+        <DiagramAlur alur={alur} />
+      </div>
       <VersiTeks alur={alur} />
     </main>
   );

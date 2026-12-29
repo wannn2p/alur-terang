@@ -51,7 +51,13 @@ export const teksEditor = {
 };
 
 export const teksDiagram = {
-  simpul: (nomor: number, jenis: string, teks: string) => `Langkah ${nomor}, ${jenis.toLowerCase()}: ${teks}`,
+  simpul: (nomor: number, jenis: string, teks: string, tujuan: string) =>
+    `Langkah ${nomor}, ${jenis.toLowerCase()}: ${/[.?!]$/.test(teks) ? teks : `${teks}.`} ${tujuan}`,
+  lanjutKe: (nomor: number) => `Lanjut ke langkah ${nomor}.`,
+  belumLanjut: "Belum ada langkah berikutnya.",
+  cabangPertanyaan: (ya: string, tidak: string) => `Jika ya, ${ya}. Jika tidak, ${tidak}.`,
+  tujuanCabang: (nomor: number | undefined) => (nomor === undefined ? "belum ada tujuan" : `lanjut ke langkah ${nomor}`),
+  akhirAlur: "Akhir alur.",
   garis: (dari: number, ke: number, label?: string) => `Dari langkah ${dari} ke langkah ${ke}${label ? `, jika ${label.toLowerCase()}` : ""}`,
   ya: "Ya",
   tidak: "Tidak",

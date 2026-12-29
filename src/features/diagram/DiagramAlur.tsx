@@ -26,6 +26,7 @@ export function DiagramAlur({ alur }: { alur: Alur }) {
         edges={edges}
         nodesDraggable={false}
         nodesConnectable={false}
+        edgesFocusable={false}
         zoomOnScroll={false}
         preventScrolling={false}
         ariaLabelConfig={ariaLabelConfig}

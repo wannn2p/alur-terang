@@ -75,4 +75,31 @@ describe("susunDiagram", () => {
     );
     expect(bertumpuk).toEqual([]);
   });
+
+  it("menyebut tujuan pada ariaLabel tiap jenis simpul", () => {
+    const { nodes } = susunDiagram(bercabang);
+    expect(nodes.map((n) => n.ariaLabel)).toEqual([
+      "Langkah 1, mulai: Datang. Lanjut ke langkah 2.",
+      "Langkah 2, pertanyaan ya/tidak: Pasien baru? Jika ya, lanjut ke langkah 3. Jika tidak, lanjut ke langkah 4.",
+      "Langkah 3, selesai: Daftar. Akhir alur.",
+      "Langkah 4, selesai: Antre. Akhir alur.",
+    ]);
+  });
+
+  it("menyebut tujuan kosong atau terhapus pada ariaLabel", () => {
+    const { nodes } = susunDiagram(
+      alur([
+        { id: "l1", jenis: "mulai", teks: "Datang", lanjut: "l2" },
+        { id: "l2", jenis: "pertanyaan", teks: "Lengkap?", ya: "hilang" },
+        { id: "l3", jenis: "langkah", teks: "Menunggu", lanjut: "hilang" },
+        { id: "l4", jenis: "langkah", teks: "Cadangan" },
+      ]),
+    );
+    expect(nodes.map((n) => n.ariaLabel)).toEqual([
+      "Langkah 1, mulai: Datang. Lanjut ke langkah 2.",
+      "Langkah 2, pertanyaan ya/tidak: Lengkap? Jika ya, belum ada tujuan. Jika tidak, belum ada tujuan.",
+      "Langkah 3, langkah: Menunggu. Belum ada langkah berikutnya.",
+      "Langkah 4, langkah: Cadangan. Belum ada langkah berikutnya.",
+    ]);
+  });
 });
